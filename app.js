@@ -7,9 +7,9 @@ const items=[
  ['Пуф Галька','Пуфы',24500,'Шенилл и орех · Ø 60 × 42 см']
 ];
 const tones=[
- ['Терракота','#bd4d14','none'],
- ['Сливочный','#fff0d6','grayscale(1) brightness(1.7) contrast(.64) sepia(.24)'],
- ['Шоколад','#4a2415','saturate(.45) brightness(.53)']
+ ['Терракота','#bd4d14','grayscale(0) brightness(1) contrast(1) sepia(0) saturate(1)'],
+ ['Сливочный','#fff0d6','grayscale(1) brightness(1.7) contrast(.64) sepia(.24) saturate(1)'],
+ ['Шоколад','#4a2415','grayscale(0) brightness(.53) contrast(1) sepia(0) saturate(.45)']
 ];
 const price=n=>n.toLocaleString('ru-RU')+' ₽';
 let featured=0,tone=0,category='Все',cart={};
@@ -22,7 +22,7 @@ function openPanel(){
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.clientX<dialog.getBoundingClientRect().left && e.detail)dialog.close()};
 function colors(){
- document.querySelectorAll('.item0').forEach(el=>el.style.filter=tones[tone][2]);
+ document.querySelectorAll('.item0').forEach(el=>el.style.setProperty('--tone',tones[tone][2]));
  document.querySelectorAll('.dot').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.id)===tone));
 }
 function swatches(el,i){
@@ -37,14 +37,47 @@ function swatches(el,i){
  });
  colors();
 }
-function hero(i){
- featured=(i+items.length)%items.length;
- $('#feature').innerHTML=art(featured);
- $('#title').textContent='0'+(featured+1)+'    '+items[featured][0];
- swatches($('#palette'),featured);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const feature=$('#feature');
+const decode=src=>{
+ const img=new Image();
+ img.src='assets/'+src+'.webp';
+ return img.decode().catch(()=>{});
+};
+const ready=Promise.all([decode('luna'),decode('studio'),document.fonts.ready]);
+const rangeReady=decode('range');
+const studio=$('.studio');
+
+Promise.race([ready,new Promise(resolve=>setTimeout(resolve,2000))])
+ .then(()=>studio.classList.remove('loading'));
+
+let target=0;
+async function move(direction){
+ const i=target=(target+direction+items.length)%items.length;
+ if(i)await rangeReady;
+ if(target!==i||i===featured)return;
+ const old=feature.lastElementChild;
+ while(feature.firstElementChild!==old)feature.firstElementChild.remove();
+ const layer=document.createElement('span');
+ layer.className='layer';
+ layer.innerHTML=art(i);
+ if(i===0)layer.firstElementChild.style.setProperty('--tone',tones[tone][2]);
+ feature.append(layer);
+ featured=i;
+ $('#title').textContent='0'+(i+1)+'    '+items[i][0];
+ swatches($('#palette'),i);
+ if(motion.matches){old.remove();return}
+ const ease='cubic-bezier(.22,.7,.25,1)';
+ const style=getComputedStyle(old);
+ const start={opacity:style.opacity,transform:style.transform};
+ old.getAnimations().forEach(a=>a.cancel());
+ const fade=old.animate([start,{opacity:0,transform:'translateX('+(-direction*13)+'%) scale(.95)'}],{duration:330,easing:ease,fill:'forwards'});
+ fade.onfinish=()=>old.remove();
+ layer.animate([{opacity:0,transform:'translateX('+(direction*18)+'%) scale(.95)'},{opacity:1,transform:'none'}],{duration:550,easing:ease});
+ $('#title').animate([{opacity:0},{opacity:1}],{duration:400});
 }
-$('#prev').onclick=()=>hero(featured-1);
-$('#next').onclick=()=>hero(featured+1);
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
 $('#feature').onclick=$('#title').onclick=()=>detail(featured);
 function detail(i){
  const [name,,cost,material]=items[i];
@@ -107,4 +140,4 @@ $('#search').onclick=()=>{
 };
 $('input').oninput=render;
 $('.find button').onclick=()=>{$('input').value='';$('.find').hidden=true;render()};
-hero(0);render();save();
+swatches($('#palette'),0);render();save();

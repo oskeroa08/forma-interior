@@ -22,8 +22,8 @@ h1,h2{font-size:4.35vw;font-weight:400;line-height:1.04;letter-spacing:-.065em}
 i{font-style:normal;transform:rotate(-45deg);display:inline-block}
 #feature{position:absolute;left:30%;bottom:3.5vw;width:49%;height:37vw;isolation:isolate}
 #feature:before{content:'';position:absolute;bottom:-3%;width:115%;height:22%;left:-12%;background:radial-gradient(ellipse,#321709a8,transparent 71%);z-index:-1}
-.object{display:block;width:100%;height:100%;background:center/contain no-repeat url(assets/luna.webp);transition:filter .5s,scale .45s}
-#feature .object{filter:var(--tone,brightness(1)) drop-shadow(-.5vw .65vw .4vw #33160044)}
+.object{display:block;width:100%;height:100%;background:center/contain no-repeat url(assets/luna.webp);filter:var(--tone,none);transition:filter .62s ease-in-out,scale .45s}
+.layer{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(-.5vw .65vw .4vw #33160044)}
 #feature:hover .object,.product:hover .object{scale:1.035}
 .object:not(.item0){display:block;background-image:url(assets/range.webp);background-size:200%;aspect-ratio:1;width:auto;height:100%;margin:auto}
 .item1{background-position:left top}.item2{background-position:right top}.item3{background-position:left bottom}.item4{background-position:right bottom}
@@ -34,7 +34,7 @@ i{font-style:normal;transform:rotate(-45deg);display:inline-block}
 .line>button,.dot{width:2.55vw;height:2.55vw;min-width:31px;min-height:31px;border:1px solid;border-radius:100%}
 .line>button:hover{background:var(--ink);color:white}
 #palette{margin-right:auto;gap:.55vw}
-.dot{background:var(--color) url(assets/luna.webp) center/800%;background-blend-mode:luminosity;border:2px solid #fff9}
+.dot{border:2px solid #fff9}
 .dot[aria-pressed=true]{outline:1px solid;outline-offset:2px}
 main{padding:3vw var(--pad) 7vw}
 .bar{margin-bottom:3vw}
@@ -101,3 +101,10 @@ footer{font-size:11px}
 .dot{background:radial-gradient(ellipse at 30% 20%,#fff3,transparent 58%,#0002),var(--color)}
 @media(max-width:760px){.switch{bottom:47vw}.studio{background-position:30% top}.copy{bottom:7vw}}
 @media(min-width:761px) and (max-width:1070px){.line>button,.dot{min-width:2.9vw;min-height:2.9vw}.switch{font-size:1.55vw}}
+
+.studio{transition:opacity .32s ease-out}
+.studio.loading{opacity:0;transition:none;animation:recover .3s 2s forwards}
+@keyframes recover{to{opacity:1}}
+#feature .item1{transform:translateY(-1vw)}
+@media(max-width:760px){#feature .item1{transform:translateY(-3vw)}}
+@media(prefers-reduced-motion:reduce){.studio,.studio.loading{transition:none;opacity:1;animation:none}}

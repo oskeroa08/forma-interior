@@ -2,9 +2,12 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FORMA — мебель с характером</title>
+<link rel="preload" href="assets/luna.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/studio.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/Manrope_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
 </head><body id="top">
-<div class="studio">
+<div class="studio"><script>document.currentScript.parentElement.classList.add("loading")</script>
 <header><a href="#top" class="mark" aria-label="Forma"><svg width="48" height="32" viewBox="0 0 48 32" fill="currentColor"><path d="M12 1H48L43 10H20L18 13H38L33 22H14L9 31H0Z"/></svg></a>
 <nav><a href="#collection">Каталог</a><a href="#story">О бренде</a></nav>
 <button id="search" aria-label="Поиск"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M16 16L23 23"/></svg></button>
@@ -12,8 +15,8 @@
 <section class="hero">
 <svg class="word" viewBox="0 0 1000 185" aria-label="FORMA"><text x="0" y="169" font-family="Arial,sans-serif" font-weight="1000" font-size="221" textLength="991" lengthAdjust="spacingAndGlyphs" fill="currentColor" stroke="currentColor" stroke-width="9">FORMA</text></svg>
 <div class="copy"><h1>Мебель<br>с характером</h1><a class="solid" href="#collection">В каталог <i>→</i></a></div>
-<button id="feature" aria-label="Открыть товар"></button>
-<div class="switch"><button id="title"></button><div class="line"><div id="palette"></div><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Далее">→</button></div></div>
+<button id="feature" aria-label="Открыть товар"><span class="layer"><span class="object item0"></span></span></button>
+<div class="switch"><button id="title" aria-live="polite">01    Кресло Луна</button><div class="line"><div id="palette"></div><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Далее">→</button></div></div>
 </section></div>
 <main id="collection">
 <div class="bar"><h2>Коллекция</h2><div id="filters"></div></div>
